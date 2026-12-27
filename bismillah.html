@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Younus Ramen & Brew Bar — Build Your Bowl & Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-wood: #170e09;
+      --accent-red: #b83b32;
+      --accent-gold: #d4a359;
+      --text-cream: #f5efe6;
+      --text-muted: #a8998c;
+      --card-bg: rgba(28, 19, 14, 0.88);
+      --border-subtle: rgba(245, 239, 230, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-cream);
+      background-color: var(--bg-wood);
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(68, 40, 23, 0.45) 0%, rgba(13, 7, 4, 0.94) 85%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(42, 24, 15, 0.42) 0px,
+          rgba(22, 12, 7, 0.52) 3px,
+          rgba(35, 20, 12, 0.42) 7px,
+          rgba(18, 10, 6, 0.62) 12px
+        );
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(16, 10, 7, 0.68);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(184, 59, 50, 0.55);
+    }
+
+    .brand-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1;
+    }
+
+    .brand-text span {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .steps {
+      display: flex;
+      gap: 24px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step.active {
+      color: var(--text-cream);
+      font-weight: 600;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+    }
+
+    .step.active .step-num {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-cream);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--text-cream);
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 335px 1fr 315px;
+      gap: 24px;
+      padding: 20px 36px;
+      align-items: center;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Left Panel */
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .counter-tag {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      line-height: 1.02;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+      background: rgba(45, 30, 21, 0.95);
+    }
+
+    .item-card.selected {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 12px rgba(184, 59, 50, 0.35);
+    }
+
+    .item-card span.item-name {
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      color: var(--text-cream);
+    }
+
+    .item-card span.item-price {
+      font-size: 10px;
+      color: var(--accent-gold);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .item-badge {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 99px;
+      display: none;
+    }
+
+    .item-card.selected .item-badge {
+      display: block;
+    }
+
+    /* Center Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      gap: 12px;
+    }
+
+    .noodle-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 12;
+    }
+
+    .noodle-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 15, 10, 0.88);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-cream);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .noodle-pill:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .noodle-pill.active {
+      background: rgba(184, 59, 50, 0.28);
+      border-color: var(--accent-red);
+      box-shadow: 0 0 16px rgba(184, 59, 50, 0.45);
+    }
+
+    .noodle-pill .num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      color: var(--text-cream);
+    }
+
+    .noodle-pill.active .num {
+      background: var(--accent-red);
+      color: #fff;
+    }
+
+    /* Bowl & Coffee Tabletop */
+    .tabletop-wrap {
+      position: relative;
+      width: 440px;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bowl-container {
+      width: 348px;
+      height: 348px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f4efe6, #cfc5b4 75%, #9c9180 100%);
+      padding: 13px;
+      box-shadow:
+        0 26px 45px rgba(0, 0, 0, 0.82),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .bowl-container.drag-over {
+      transform: scale(1.03);
+      box-shadow: 0 0 32px rgba(212, 163, 89, 0.6), 0 26px 45px rgba(0, 0, 0, 0.85);
+    }
+
+    .bowl-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #231710;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.88);
+    }
+
+    .bowl-inner svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Coffee Cup */
+    .coffee-cup {
+      position: absolute;
+      right: 2px;
+      bottom: 4px;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e3d9c8, #a99b87 80%, #7d705e 100%);
+      padding: 9px;
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.82);
+      z-index: 6;
+    }
+
+    .coffee-cup::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      bottom: 24px;
+      width: 22px;
+      height: 12px;
+      background: #b8aa96;
+      border-radius: 0 8px 8px 0;
+      transform: rotate(32deg);
+      z-index: -1;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .coffee-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #2a180d;
+      box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Broth Selector Bar */
+    .broth-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(20, 12, 8, 0.78);
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .broth-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .broth-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-cream);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .broth-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .broth-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      font-weight: 600;
+    }
+
+    .broth-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* Right Panel: Receipt */
+    .receipt {
+      background: #f7f4ed;
+      color: #1f1b18;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 22px 20px;
+      border-radius: 3px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.68);
+      position: relative;
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 97%,
+        95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%,
+        70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%,
+        45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%,
+        20% 97%, 15% 100%, 10% 97%, 5% 100%, 0% 97%
+      );
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 1px dashed #b5aea4;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .receipt-header p {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #6b635b;
+      text-transform: uppercase;
+    }
+
+    .receipt-items {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11px;
+      min-height: 155px;
+      max-height: 235px;
+      overflow-y: auto;
+      border-bottom: 1px dashed #b5aea4;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .receipt-row .remove-btn {
+      color: #b83b32;
+      cursor: pointer;
+      font-weight: bold;
+      margin-left: 4px;
+    }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .btn-order {
+      width: 100%;
+      background: var(--accent-red);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-order:hover {
+      background: #9c2f27;
+    }
+
+    .barcode {
+      margin-top: 14px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1f1b18 0px, #1f1b18 2px,
+        transparent 2px, transparent 5px,
+        #1f1b18 5px, #1f1b18 6px,
+        transparent 6px, transparent 9px,
+        #1f1b18 9px, #1f1b18 12px,
+        transparent 12px, transparent 14px
+      );
+      opacity: 0.85;
+    }
+
+    .barcode-label {
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #6b635b;
+      margin-top: 4px;
+    }
+
+    footer {
+      padding: 12px 36px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--accent-gold);
+      color: #180f0a;
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      transition: transform 0.3s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes noodleDrop {
+      0% { transform: scale(1.1); opacity: 0.4; }
+      70% { transform: scale(0.98); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .noodle-animate {
+      transform-origin: 160px 160px;
+      animation: noodleDrop 0.3s ease-out forwards;
+    }
+
+    @media (max-width: 1120px) {
+      main {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .left-panel, .receipt {
+        width: 100%;
+        max-width: 440px;
+      }
+      .steps { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">Y</div>
+      <div class="brand-text">
+        <h1>Younus</h1>
+        <span>RAMEN & BREW BAR</span>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step active"><span class="step-num">01</span> NOODLES & BASE</div>
+      <div class="step active"><span class="step-num">02</span> TOPPINGS & COFFEE</div>
+      <div class="step active"><span class="step-num">03</span> BROTH & MILK</div>
+      <div class="step"><span class="step-num">04</span> SERVE</div>
+    </div>
+
+    <button class="btn-reset" onclick="resetAll()">Reset Bowl</button>
+  </header>
+
+  <main>
+    <!-- LEFT PANEL -->
+    <section class="left-panel">
+      <div>
+        <div class="counter-tag">THE COUNTER</div>
+        <h2 class="hero-title">Build your<br>bowl & brew.</h2>
+        <p class="hero-sub">Pilih varian mie & kuah di tengah, lalu klik atau seret topping ke mangkuk serta racik kopimu.</p>
+      </div>
+
+      <div>
+        <div class="section-label"><span>RAMEN TOPPING</span><span>Tap / Drag</span></div>
+        <div class="grid-2" id="topping-grid"></div>
+      </div>
+
+      <div>
+        <div class="section-label"><span>COFFEE CUSTOMIZER</span><span>Tap to Brew</span></div>
+        <div class="grid-4" id="coffee-grid"></div>
+      </div>
+    </section>
+
+    <!-- CENTER STAGE -->
+    <section class="stage">
+      <!-- 3 Varian Mie -->
+      <div class="noodle-selector">
+        <button class="noodle-pill active" data-noodle="udon" onclick="selectNoodle('udon', this)">
+          <span class="num">01</span> Thick Udon
+        </button>
+        <button class="noodle-pill" data-noodle="curly" onclick="selectNoodle('curly', this)">
+          <span class="num">02</span> Curly Ramen
+        </button>
+        <button class="noodle-pill" data-noodle="soba" onclick="selectNoodle('soba', this)">
+          <span class="num">03</span> Buckwheat Soba
+        </button>
+      </div>
+
+      <div class="tabletop-wrap">
+        <!-- Mangkuk Keramik -->
+        <div class="bowl-container" id="bowl-dropzone">
+          <div class="bowl-inner">
+            <svg viewBox="0 0 320 320" id="bowl-svg">
+              <defs>
+                <radialGradient id="brothGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#c98a4b" id="broth-c1" />
+                  <stop offset="72%" stop-color="#7c471e" id="broth-c2" />
+                  <stop offset="100%" stop-color="#3b1d0b" id="broth-c3" />
+                </radialGradient>
+              </defs>
+
+              <!-- Kuah Dasar -->
+              <circle cx="160" cy="160" r="158" fill="url(#brothGrad)" />
+
+              <!-- Layer Mie Penuh Padat -->
+              <g id="noodles-layer"></g>
+
+              <!-- Layer Toppings -->
+              <g id="toppings-layer"></g>
+
+              <!-- Sumpit Koki & Sarung Tangan Hitam -->
+              <g id="chopsticks-layer">
+                <line x1="215" y1="140" x2="316" y2="62" stroke="#c89d66" stroke-width="4.2" stroke-linecap="round" />
+                <line x1="224" y1="148" x2="323" y2="75" stroke="#b58850" stroke-width="4.2" stroke-linecap="round" />
+                <path d="M250,95 C266,79 290,87 298,104 C304,117 284,125 268,117 C256,111 245,101 250,95 Z" fill="#171717" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Cangkir Kopi -->
+        <div class="coffee-cup">
+          <div class="coffee-inner">
+            <svg viewBox="0 0 120 120" id="coffee-svg">
+              <radialGradient id="coffeeLiquid" cx="45%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#b88558" id="coffee-c1" />
+                <stop offset="75%" stop-color="#6e4222" id="coffee-c2" />
+                <stop offset="100%" stop-color="#271307" id="coffee-c3" />
+              </radialGradient>
+              <circle cx="60" cy="60" r="58" fill="url(#coffeeLiquid)" />
+              <g id="coffee-art-layer"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilihan Kuah -->
+      <div class="broth-bar">
+        <span class="broth-label">PILIH KUAH:</span>
+        <button class="broth-btn active" data-broth="shoyu" onclick="selectBroth('shoyu', this)">
+          <span class="broth-dot" style="background:#b06d34;"></span> Younus Shoyu
+        </button>
+        <button class="broth-btn" data-broth="tonkotsu" onclick="selectBroth('tonkotsu', this)">
+          <span class="broth-dot" style="background:#e6cfa8;"></span> Creamy Tonkotsu
+        </button>
+        <button class="broth-btn" data-broth="miso" onclick="selectBroth('miso', this)">
+          <span class="broth-dot" style="background:#c4451d;"></span> Spicy Chili Miso
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: DIGITAL RECEIPT -->
+    <aside class="receipt">
+      <div class="receipt-header">
+        <h2>Younus</h2>
+        <p>KITCHEN & BREW TICKET</p>
+      </div>
+
+      <div class="receipt-items" id="receipt-list"></div>
+
+      <div class="receipt-total">
+        <span>TOTAL PESANAN</span>
+        <span id="total-price">Rp 62.000</span>
+      </div>
+
+      <button class="btn-order" onclick="serveOrder()">Proceed to Broth & Brew</button>
+
+      <div class="barcode"></div>
+      <div class="barcode-label">YOUNUS-RAMEN-8842</div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>YOUNUS RAMEN & BREW BAR</span>
+    <span>3 NOODLE VARIANTS • FRESH BROTH • ARTISAN COFFEE</span>
+  </footer>
+
+  <div class="toast" id="toast">Pesanan disajikan dari dapur Younus!</div>
+
+  <script>
+    function formatRupiah(angka) {
+      return 'Rp ' + angka.toLocaleString('id-ID');
+    }
+
+    const NOODLES = {
+      udon: { name: 'Thick Udon (Full)', price: 28000, color: '#f7f0e1', stroke: '#cbbba0', width: 13 },
+      curly: { name: 'Curly Ramen (Full)', price: 30000, color: '#f5ce6e', stroke: '#b88628', width: 7 },
+      soba: { name: 'Buckwheat Soba (Full)', price: 30000, color: '#a38d78', stroke: '#5e4a38', width: 6 }
+    };
+
+    const BROTHS = {
+      shoyu: { name: 'Younus Shoyu Broth', c1: '#c98a4b', c2: '#7c471e', c3: '#3b1d0b' },
+      tonkotsu: { name: 'Creamy Tonkotsu', c1: '#f2e0c2', c2: '#cbb082', c3: '#8c6f42' },
+      miso: { name: 'Spicy Chili Miso', c1: '#d95b26', c2: '#8f280c', c3: '#471003' }
+    };
+
+    const TOPPINGS = [
+      { id: 'chashu', name: 'Chashu', price: 12000, x: 132, y: 150 },
+      { id: 'egg', name: 'Jammy Egg', price: 7000, x: 158, y: 205 },
+      { id: 'shiitake', name: 'Shiitake', price: 6000, x: 96, y: 192 },
+      { id: 'scallions', name: 'Scallions', price: 4000, x: 168, y: 156 },
+      { id: 'nori', name: 'Nori', price: 4000, x: 210, y: 100 },
+      { id: 'menma', name: 'Menma', price: 6000, x: 212, y: 188 },
+      { id: 'ginger', name: 'Pickled Ginger', price: 4000, x: 108, y: 102 },
+      { id: 'narutomaki', name: 'Narutomaki', price: 6000, x: 162, y: 98 }
+    ];
+
+    const COFFEE_ITEMS = [
+      { id: 'espresso', name: 'Espresso', price: 10000 },
+      { id: 'milk', name: 'Steamed Milk', price: 5000 },
+      { id: 'caramel', name: 'Caramel', price: 4000 },
+      { id: 'matcha', name: 'Matcha Dust', price: 5000 }
+    ];
+
+    let state = {
+      noodle: 'udon',
+      broth: 'shoyu',
+      toppings: { chashu: 1, egg: 1 },
+      coffee: { espresso: true, milk: true, caramel: false, matcha: false }
+    };
+
+    function getToppingSVG(id) {
+      switch (id) {
+        case 'chashu':
+          return `
+            <circle cx="-10" cy="-6" r="24" fill="#d9a18c" stroke="#5e2a1b" stroke-width="3"/>
+            <path d="M-24,-6 Q-10,-20 4,-6 T-10,8" fill="none" stroke="#8c4a36" stroke-width="2.5"/>
+            <circle cx="10" cy="6" r="24" fill="#e0ab96" stroke="#5e2a1b" stroke-width="3"/>
+            <path d="M-4,6 Q10,-8 24,6 T10,20" fill="none" stroke="#8c4a36" stroke-width="2.5"/>`;
+        case 'egg':
+          return `
+            <ellipse cx="-12" cy="0" rx="14" ry="18" fill="#fffaf0" stroke="#bfa988" stroke-width="2"/>
+            <circle cx="-12" cy="2" r="8" fill="#e86f1c"/>
+            <ellipse cx="14" cy="4" rx="14" ry="18" fill="#fffaf0" stroke="#bfa988" stroke-width="2" transform="rotate(14 14 4)"/>
+            <circle cx="14" cy="6" r="8" fill="#e86f1c"/>`;
+        case 'shiitake':
+          return `
+            <path d="M-20,4 C-20,-16 20,-16 20,4 Z" fill="#4f3220" stroke="#2e1b10" stroke-width="1.5"/>
+            <rect x="-5" y="4" width="10" height="11" rx="2" fill="#d9c7b2"/>
+            <path d="M-7,-6 L7,2 M7,-6 L-7,2" stroke="#f0e4d3" stroke-width="2.2" stroke-linecap="round"/>`;
+        case 'scallions':
+          return `
+            <circle cx="-9" cy="-6" r="6" fill="#3f8f36" stroke="#d4f2cd" stroke-width="1.8"/>
+            <circle cx="7" cy="-8" r="5.5" fill="#2f7527" stroke="#d4f2cd" stroke-width="1.8"/>
+            <circle cx="0" cy="4" r="6.5" fill="#4ca641" stroke="#d4f2cd" stroke-width="1.8"/>
+            <circle cx="-11" cy="9" r="5" fill="#2f7527" stroke="#d4f2cd" stroke-width="1.8"/>
+            <circle cx="11" cy="7" r="5.5" fill="#3f8f36" stroke="#d4f2cd" stroke-width="1.8"/>`;
+        case 'nori':
+          return `
+            <g transform="rotate(18)">
+              <rect x="-21" y="-25" width="42" height="50" rx="2" fill="#18291a" stroke="#355238" stroke-width="2"/>
+              <line x1="-18" y1="-10" x2="18" y2="-10" stroke="#2a422d" stroke-width="1.2"/>
+              <line x1="-18" y1="6" x2="18" y2="6" stroke="#2a422d" stroke-width="1.2"/>
+            </g>`;
+        case 'menma':
+          return `
+            <rect x="-17" y="-9" width="30" height="7" rx="2" fill="#c99b5b" stroke="#7d5827" stroke-width="1.2" transform="rotate(-12)"/>
+            <rect x="-13" y="0" width="32" height="7" rx="2" fill="#b88644" stroke="#7d5827" stroke-width="1.2" transform="rotate(8)"/>
+            <rect x="-15" y="9" width="28" height="7" rx="2" fill="#d4aa6e" stroke="#7d5827" stroke-width="1.2" transform="rotate(-4)"/>`;
+        case 'ginger':
+          return `
+            <g stroke="#e83b64" stroke-width="3" stroke-linecap="round">
+              <path d="M-15,-5 Q0,-11 15,-2"/>
+              <path d="M-13,2 Q2,-4 17,4"/>
+              <path d="M-11,9 Q0,2 13,10"/>
+              <path d="M-6,-9 Q4,0 8,11"/>
+            </g>`;
+        case 'narutomaki':
+          return `
+            <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#c9bebe" stroke-width="2"/>
+            <path d="M0,0 C3,0 5,3 3,6 C0,9 -6,8 -8,4 C-10,-2 -5,-9 2,-10 C9,-10 13,-3 11,4" fill="none" stroke="#f06589" stroke-width="2.5" stroke-linecap="round"/>`;
+      }
+    }
+
+    function renderNoodles(animate = false) {
+      const layer = document.getElementById('noodles-layer');
+      const cfg = NOODLES[state.noodle];
+      let html = '';
+
+      for (let r = 136; r >= 12; r -= (cfg.width * 0.72)) {
+        if (state.noodle === 'udon') {
+          html += `
+            <circle cx="160" cy="160" r="${r}" fill="none" stroke="${cfg.stroke}" stroke-width="${cfg.width + 2.5}" stroke-dasharray="195 28" transform="rotate(${r * 7} 160 160)" />
+            <circle cx="160" cy="160" r="${r}" fill="none" stroke="${cfg.color}" stroke-width="${cfg.width}" stroke-dasharray="195 28" transform="rotate(${r * 7} 160 160)" />
+          `;
+        } else if (state.noodle === 'curly') {
+          html += `
+            <circle cx="160" cy="160" r="${r}" fill="none" stroke="${cfg.stroke}" stroke-width="${cfg.width + 2}" stroke-dasharray="32 10 18 8" transform="rotate(${r * 11} 160 160)" />
+            <circle cx="160" cy="160" r="${r}" fill="none" stroke="${cfg.color}" stroke-width="${cfg.width}" stroke-dasharray="32 10 18 8" transform="rotate(${r * 11} 160 160)" />
+          `;
+        } else {
+          html += `
+            <circle cx="160" cy="160" r="${r}" fill="none" stroke="${cfg.stroke}" stroke-width="${cfg.width + 1.8}" stroke-dasharray="240 22" transform="rotate(${r * 5} 160 160)" />
+            <circle cx="160" cy="160" r="${r}" fill="none" stroke="${cfg.color}" stroke-width="${cfg.width}" stroke-dasharray="240 22" transform="rotate(${r * 5} 160 160)" />
+          `;
+        }
+      }
+
+      for (let i = 0; i < 16; i++) {
+        const angle = i * 22.5;
+        if (state.noodle === 'udon') {
+          html += `
+            <g transform="rotate(${angle} 160 160)">
+              <path d="M 30,152 C 75,62 245,62 290,152" fill="none" stroke="${cfg.stroke}" stroke-width="${cfg.width + 2.5}" stroke-linecap="round" />
+              <path d="M 30,152 C 75,62 245,62 290,152" fill="none" stroke="${cfg.color}" stroke-width="${cfg.width}" stroke-linecap="round" />
+            </g>`;
+        } else if (state.noodle === 'curly') {
+          html += `
+            <g transform="rotate(${angle} 160 160)">
+              <path d="M 28,155 Q 68,110 108,145 T 188,135 T 292,155" fill="none" stroke="${cfg.stroke}" stroke-width="${cfg.width + 2}" stroke-linecap="round" />
+              <path d="M 28,155 Q 68,110 108,145 T 188,135 T 292,155" fill="none" stroke="${cfg.color}" stroke-width="${cfg.width}" stroke-linecap="round" />
+            </g>`;
+        } else {
+          html += `
+            <g transform="rotate(${angle} 160 160)">
+              <path d="M 32,148 C 85,72 235,72 288,148" fill="none" stroke="${cfg.stroke}" stroke-width="${cfg.width + 1.8}" stroke-linecap="round" />
+              <path d="M 32,148 C 85,72 235,72 288,148" fill="none" stroke="${cfg.color}" stroke-width="${cfg.width}" stroke-linecap="round" />
+            </g>`;
+        }
+      }
+
+      layer.innerHTML = `<g class="${animate ? 'noodle-animate' : ''}">${html}</g>`;
+    }
+
+    function renderToppings() {
+      const layer = document.getElementById('toppings-layer');
+      let html = '';
+      TOPPINGS.forEach(t => {
+        const count = state.toppings[t.id] || 0;
+        for (let i = 0; i < count; i++) {
+          const offsetX = i * 11;
+          const offsetY = i * 9;
+          html += `<g transform="translate(${t.x + offsetX}, ${t.y + offsetY})">${getToppingSVG(t.id)}</g>`;
+        }
+      });
+      layer.innerHTML = html;
+    }
+
+    function renderCoffee() {
+      const art = document.getElementById('coffee-art-layer');
+      const c1 = document.getElementById('coffee-c1');
+      const c2 = document.getElementById('coffee-c2');
+
+      if (state.coffee.milk) {
+        c1.setAttribute('stop-color', '#b88558');
+        c2.setAttribute('stop-color', '#6e4222');
+      } else {
+        c1.setAttribute('stop-color', '#593016');
+        c2.setAttribute('stop-color', '#291306');
+      }
+
+      let html = '';
+      if (state.coffee.milk) {
+        html += `
+          <path d="M60,26 C40,42 40,72 60,88 C80,72 80,42 60,26 Z" fill="#f7ede0" opacity="0.88"/>
+          <path d="M60,36 C47,48 47,68 60,80 C73,68 73,48 60,36 Z" fill="#a67146" opacity="0.72"/>
+          <path d="M60,46 C53,54 53,66 60,74 C67,66 67,54 60,46 Z" fill="#f7ede0" opacity="0.9"/>
+        `;
+      }
+      if (state.coffee.caramel) {
+        html += `<path d="M35,50 L85,50 M32,60 L88,60 M38,70 L82,70" stroke="#d97b1e" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>`;
+      }
+      if (state.coffee.matcha) {
+        html += `<circle cx="60" cy="60" r="24" fill="#638c3a" opacity="0.45"/>`;
+      }
+      art.innerHTML = html;
+    }
+
+    function renderCards() {
+      const tGrid = document.getElementById('topping-grid');
+      tGrid.innerHTML = TOPPINGS.map(t => {
+        const count = state.toppings[t.id] || 0;
+        return `
+          <div class="item-card ${count > 0 ? 'selected' : ''}"
+               draggable="true"
+               ondragstart="onDragStart(event, '${t.id}')"
+               onclick="addTopping('${t.id}')">
+            <span class="item-badge">${count}</span>
+            <svg width="40" height="40" viewBox="-26 -26 52 52">${getToppingSVG(t.id)}</svg>
+            <span class="item-name">${t.name}</span>
+            <span class="item-price">${formatRupiah(t.price)}</span>
+          </div>`;
+      }).join('');
+
+      const cGrid = document.getElementById('coffee-grid');
+      cGrid.innerHTML = COFFEE_ITEMS.map(c => {
+        const active = state.coffee[c.id];
+        return `
+          <div class="item-card ${active ? 'selected' : ''}" onclick="toggleCoffee('${c.id}')">
+            <span class="item-badge">✓</span>
+            <div style="font-size:17px;">☕</div>
+            <span class="item-name">${c.name}</span>
+            <span class="item-price">${formatRupiah(c.price)}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function renderReceipt() {
+      const list = document.getElementById('receipt-list');
+      let total = 0;
+      let rows = [];
+
+      const n = NOODLES[state.noodle];
+      total += n.price;
+      rows.push(`<div class="receipt-row"><span>${n.name}</span><span>${formatRupiah(n.price)}</span></div>`);
+
+      const b = BROTHS[state.broth];
+      rows.push(`<div class="receipt-row"><span>${b.name}</span><span>GRATIS</span></div>`);
+
+      TOPPINGS.forEach(t => {
+        const count = state.toppings[t.id] || 0;
+        if (count > 0) {
+          const sub = t.price * count;
+          total += sub;
+          rows.push(`
+            <div class="receipt-row">
+              <span>${t.name} x${count} <span class="remove-btn" onclick="removeTopping('${t.id}')">×</span></span>
+              <span>${formatRupiah(sub)}</span>
+            </div>`);
+        }
+      });
+
+      COFFEE_ITEMS.forEach(c => {
+        if (state.coffee[c.id]) {
+          total += c.price;
+          rows.push(`<div class="receipt-row"><span>Coffee: ${c.name}</span><span>${formatRupiah(c.price)}</span></div>`);
+        }
+      });
+
+      list.innerHTML = rows.join('');
+      document.getElementById('total-price').textContent = formatRupiah(total);
+    }
+
+    function selectNoodle(type, btn) {
+      state.noodle = type;
+      document.querySelectorAll('.noodle-pill').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderNoodles(true);
+      renderReceipt();
+    }
+
+    function selectBroth(type, btn) {
+      state.broth = type;
+      const b = BROTHS[type];
+      document.getElementById('broth-c1').setAttribute('stop-color', b.c1);
+      document.getElementById('broth-c2').setAttribute('stop-color', b.c2);
+      document.getElementById('broth-c3').setAttribute('stop-color', b.c3);
+      document.querySelectorAll('.broth-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      renderReceipt();
+    }
+
+    function addTopping(id) {
+      state.toppings[id] = (state.toppings[id] || 0) + 1;
+      if (state.toppings[id] > 3) state.toppings[id] = 1;
+      renderToppings();
+      renderCards();
+      renderReceipt();
+    }
+
+    function removeTopping(id) {
+      delete state.toppings[id];
+      renderToppings();
+      renderCards();
+      renderReceipt();
+    }
+
+    function toggleCoffee(id) {
+      state.coffee[id] = !state.coffee[id];
+      renderCoffee();
+      renderCards();
+      renderReceipt();
+    }
+
+    function onDragStart(e, id) {
+      e.dataTransfer.setData('text/plain', id);
+    }
+
+    const dropzone = document.getElementById('bowl-dropzone');
+    dropzone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropzone.classList.add('drag-over');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('text/plain');
+      if (id) addTopping(id);
+    });
+
+    function resetAll() {
+      state = {
+        noodle: 'udon',
+        broth: 'shoyu',
+        toppings: {},
+        coffee: { espresso: true, milk: true, caramel: false, matcha: false }
+      };
+      document.querySelectorAll('.noodle-pill').forEach(el => el.classList.toggle('active', el.dataset.noodle === 'udon'));
+      const defaultBrothBtn = document.querySelector('.broth-btn[data-broth="shoyu"]');
+      selectBroth('shoyu', defaultBrothBtn);
+      renderNoodles(true);
+      renderToppings();
+      renderCoffee();
+      renderCards();
+      renderReceipt();
+    }
+
+    function serveOrder() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Init
+    renderNoodles(false);
+    renderToppings();
+    renderCoffee();
+    renderCards();
+    renderReceipt();
+  </script>
+</body>
+</html>
